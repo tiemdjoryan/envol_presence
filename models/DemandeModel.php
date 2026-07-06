@@ -150,10 +150,17 @@ public function getDemandesRecentes() {
         $statement = 'UPDATE ' .$this->table2. ' SET statut = ? 
         WHERE id_demande = ?';
         $data = array(
-            $id_demande,
-            $statut
+            $statut,
+            $id_demande
         );
         return $this->con->request($statement,null,$data);
+    }
+
+    public function disparaitre (){
+        $statement = 'SELECT p.*, d.* FROM Permission p
+        JOIN Demande d ON p.id_permission = d.id_permission
+        WHERE d.statut = 0';
+        return $this->con->request($statement,null,false);
     }
 
     public function insererAbsencePermission($id_stagiaire, $date_permission) {
@@ -176,9 +183,10 @@ public function getDemandesRecentes() {
 }
 
 public function getDemandeById($id_demande) {
-    $statement = "SELECT d.*, p.date_permission 
+    $statement = "SELECT d.*, p.*,s.* 
                   FROM demande d
                   INNER JOIN permission p ON d.id_permission = p.id_permission
+                  JOIN Stagiaire s ON d.id_stagiaire = s.id_stagiaire
                   WHERE d.id_demande = ?";
     $data = array($id_demande);
     

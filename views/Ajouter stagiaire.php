@@ -5,7 +5,7 @@
     if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
- $id_secretaire = $_SESSION['id'];
+ $id_secretaire = $_SESSION['user_id'];
 
  
 // Vérifier si l'utilisateur est connecté
@@ -46,7 +46,7 @@ $role = $_SESSION['role']; // 'admin' ou 'secretaire'
                     include 'sidebar_secretaire.php';
                 } ?>
             <div class="col-md-9   border shadow rounded" >
-                <?php include_once 'header_stagiaire.php' ?>
+                <?php include_once 'header_secretaire.php' ?>
                 <form action="../../controllers/StagiaireController.php?action=create"  method="POST" class="mt-5 mx-5 p-5 border shadow">
                 <div class="row justify-content-center m-3 text-primary font-weight-bold" style="font-size: 30px;">AJOUT D'UN STAGIAIRE</div>
                 

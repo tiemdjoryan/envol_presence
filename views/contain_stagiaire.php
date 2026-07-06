@@ -22,7 +22,7 @@
                     <div class="col-md-7"></div>
                     <div class="col-md-2 mb-2">
                         <button class="btn btn-primary">
-                            <a href="historique présence stagiaire.html" style="text-decoration: none;" class="text-light">Voir tout</a>
+                            <a href="historique_presence.php" style="text-decoration: none;" class="text-light">Voir tout</a>
                         </button>
                     </div>
 

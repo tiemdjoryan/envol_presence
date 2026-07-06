@@ -1,8 +1,8 @@
 <div class="row pb-3 pt-2 shadow px-4 rounded " >
                     <div class="col-md-5 " >
-                        <div class="row" style="font-size: 22px; font-weight: bold;color: rgb(59, 93, 229);">
+                        <div class="row text-primary" style="font-size: 22px; font-weight: bold;">
                            <span style="font-size: 38px;">B</span> 
-                           <span class="mt-3">IENVENUE SUR VOTRE PAGE </span>
+                           <span class="mt-3 ">IENVENUE SUR VOTRE PAGE </span>
                         </div>
                        <div class="row text-danger">
                          <i class="fas fa-calendar-alt pt-1 mr-3"></i>

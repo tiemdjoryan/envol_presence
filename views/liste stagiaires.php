@@ -5,7 +5,7 @@
     if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
- $id_secretaire = $_SESSION['id'];
+ $id_secretaire = $_SESSION['user_id'];
 
  $role = $_SESSION['role']; // 'admin' ou 'secretaire'
 
@@ -45,7 +45,7 @@
                     include 'sidebar_secretaire.php';
                 } ?>
             <div class="col-md-9">
-                <?php include_once 'header_stagiaire.php' ?>
+                <?php include_once 'header_secretaire.php' ?>
                 <div class=" p-2 mt-5 border rounded shadow">
                 <div class="row justify-content-center my-3 font-weight-bold text-primary" style="font-size: 30px;">LISTE DES STAGIAIRES</div>
                 <table class="table table-bordered table-hover tablesearch table-sm">

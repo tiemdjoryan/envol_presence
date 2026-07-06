@@ -2,7 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
- $id_stagiaire = $_SESSION['id'];
+ $id_stagiaire = $_SESSION['user_id'];
  require_once '../models/ArriveeModel.php';
  $arriveemodel = new ArriveeModel();
  $arrivee = $arriveemodel->nbrePresence($id_stagiaire);

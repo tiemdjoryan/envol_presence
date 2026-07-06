@@ -104,5 +104,15 @@
       $statement = 'SELECT COUNT(DISTINCT id_secretaire) AS nombre_secretaires FROM Secretaire';
       return $this->con->response($statement,true);
      }
+
+     public function modifierMotDePasse($id, $nouveau_mdp) {
+    // Étape de sécurité : hachage du mot de passe avant enregistrement
+    $mdp_hache = password_hash($nouveau_mdp, PASSWORD_DEFAULT);
+    
+    $statement = "UPDATE Secretaire SET mot_de_passe = ? WHERE id_secretaire = ?";
+    $data = array($mdp_hache, $id);
+    
+    return $this->con->request($statement, true, $data);
+}
   }
 ?>

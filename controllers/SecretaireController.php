@@ -76,8 +76,54 @@ switch($action) {
             $secretairemodel->delete($id);
         }
         header('Location: ../controllers/SecretaireController.php?action=liste&msg=Secrétaire supprimée');
-        exit();
+        
         break;
+    
+     case 'mon_profil':
+
+      if (session_status() == PHP_SESSION_NONE) {
+          session_start();
+       }
+       $id= $_SESSION['user_id'];
+       $profil = $secretairemodel->findById($id);
+       
+        // 1. Vérifier que l'utilisateur est connecté
+        if(!isset($_SESSION['user_id'])) {
+            header('Location: ../views/login.php');
+            exit();
+        }
+        require_once '../views/profil.php';
+        break;
+
+    
+     case 'changer_mdp':
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = $_SESSION['id'];
+            $ancien_mdp = $_POST['ancien_mdp'];
+            $nouveau_mdp = $_POST['nouveau_mdp'];
+            $confir_mdp = $_POST['confir_mdp'];
+            
+            // Récupérer le profil pour vérifier l'ancien mot de passe
+            $profil = $secretairemodel->findById($id);
+            
+            // Vérifications de sécurité
+            if (!password_verify($ancien_mdp, $profil->mot_de_passe)) {
+                $erreur = "L'ancien mot de passe est incorrect.";
+            } elseif ($nouveau_mdp !== $confir_mdp) {
+                $erreur = "Les deux nouveaux mots de passe ne correspondent pas.";
+            } elseif (strlen($nouveau_mdp) < 6) {
+                $erreur = "Le nouveau mot de passe doit faire au moins 6 caractères.";
+            } else {
+                // Tout est bon, on modifie
+                $secretairemodel->modifierMotDePasse($id, $nouveau_mdp);
+                $succes = "Votre mot de passe a été modifié avec succès !";
+            }
+            
+            // On recharge la vue avec le message (succès ou erreur)
+            require_once '../views/profil.php';
+        }
+        break;
+
 
     default:
         header('Location: ../controllers/SecretaireController.php?action=liste');

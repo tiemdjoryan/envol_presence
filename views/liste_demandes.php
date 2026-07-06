@@ -29,10 +29,10 @@ $demandes = $demandeModel->getDemandesEnAttente();
     <div class="row">
         <?php include_once 'sidebar_secretaire.php'; ?>
         <div class="col-md-9 border rounded bg-light">
-          <?php include_once 'header_stagiaire.php' ?>
+          <?php include_once 'header_secretaire.php' ?>
           <div class="border shadow mt-4 p-4 rounded">
             <!-- Titre -->
-            <div class="row justify-content-center font-weight-bold mb-4"
+            <div class="row justify-content-center font-weight-bold mb-4 text-primary"
                  style="font-size: 25px;">
                 DEMANDES DE PERMISSION EN ATTENTE
             </div>
@@ -46,7 +46,7 @@ $demandes = $demandeModel->getDemandesEnAttente();
 
             <!-- Tableau -->
             <table class="table table-bordered table-hover table-sm">
-                <thead class="thead-dark">
+                <thead class="thead">
                     <tr>
                         <th>#</th>
                         <th>Stagiaire</th>
@@ -79,14 +79,14 @@ $demandes = $demandeModel->getDemandesEnAttente();
                             <td >
                                 <span class ><?= htmlspecialchars($d->statut) ?></span>
                             </td>
-                           <td class="">
-                             <div class="row">
-                                <a href="../controllers/DemandeController.php?action=valider_demande&status=Acceptée&id=<?= $d->id_demande; ?>" 
-                                class="btn btn-success btn-sm">Accepter</a>
+                           <td class="text-center">
+                             
+                                <a href="../controllers/DemandeController.php?action=lire&&id=<?= $d->id_demande; ?>" 
+                                class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i>Lire</a>
                                 
-                                <a href="../controllers/DemandeController.php?action=valider_demande&status=Refusée&id=<?= $d->id_demande; ?>" 
-                                class="btn btn-danger btn-sm  ">Refuser</a>
-                            </div>
+                                
+                            
                             </td>
                         </tr>
                         <?php endforeach; ?>

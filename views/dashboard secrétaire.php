@@ -2,7 +2,12 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
- $id_secretaire = $_SESSION['id'];
+
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'secretaire') {
+    header('Location: ../views/login.php');
+    exit();
+}
+ $id_secretaire = $_SESSION['user_id'];
  require_once '../models/StagiaireModel.php';
  require_once '../models/DemandeModel.php';
  $stagiaire = new StagiaireModel();
@@ -39,7 +44,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="row">
             <?php include_once 'sidebar_secretaire.php'; ?>
             <div class="col-md-9">
-                <?php include_once 'header_stagiaire.php' ?>
+                <?php include_once 'header_secretaire.php' ?>
                 <div class="row my-3 text-light mx-3 p-3 rounded-pill" style="background: linear-gradient(100deg, rgb(46, 35, 203),rgb(47, 47, 148));">
                     <div class="col-md-12">
                         <div class="row text-secondary font-weight-bold ml-2" ></div>
@@ -49,10 +54,6 @@ if (session_status() === PHP_SESSION_NONE) {
                         <div class="row ml-2 small"> </div>
                     </div>
                 </div>
-                <?php
-                $nouveau_mot_de_passe = 'fankem123';
-                  $hash = password_hash($nouveau_mot_de_passe, PASSWORD_DEFAULT); echo $hash; ?>
-
                 <div class="row mx-3 my-3" id="autre">
                     <div class="col-md-5 p-3 ml-5 border shadow rounded carte">
                         <div class="row font-weight-bold justify-content-center text-success" style="font-size: 25px;">

@@ -19,7 +19,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'stagiaire') {
 <body >
 <div class="container-fluid">
     <div class="row">
-        <?php include_once 'sidebar_secretaire.php'; ?>
+        <?php include_once 'sidebar_stagiaire.php'; ?>
         <div class="col-md-9 ">
         <?php include_once 'header_stagiaire.php' ?>
         <div class="p-5 border rounded shadow mt-5">

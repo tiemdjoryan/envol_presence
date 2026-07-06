@@ -82,30 +82,21 @@
                                    <tr>
                                      <th>NOMS & PRENOMS</th>
                                      <th>FORMATION</th>
-                                     <th>ETABLISSEMENT</th>
+                                     
                                    </tr>
                                 </thead>
                                 <tbody>
                                 <tr>
                                     <td>TIEMDJO BRANDOLPH</td>
                                     <td>Développement d'applications</td>
-                                    <td >IUT-FV</td>
+                                    
                                 </tr>
                                 <tr>
                                     <td>TEWALO ANGE </td>
                                     <td>Développement d'applications</td>
-                                    <td >IUT-FV</td>
+                                    
                                 </tr>
-                                <tr>
-                                    <td>ANGE LESLIE</td>
-                                    <td>Sécurité informatique</td>
-                                    <td class="">IUT-FV</td>
-                                </tr>
-                                <tr>
-                                   <td>FOSSO CHRISTIAN</td>
-                                   <td>INFOGRAPHIE</td>
-                                   <td >_</td>
-                                </tr>
+                               
 
                               </tbody>
                          </table>

@@ -60,12 +60,14 @@ switch ($action) {
             header('Location: ../views/login.php');
             exit();
         }
+        
 
         $id_demande = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
         if ($id_demande > 0) {
             // 1. Accepter la demande en BDD
             $demandemodel->repondre($id_demande, 'acceptee');
+            $demandemodel->disparaitre();
 
             // 2. Récupérer les informations de cette demande
             $demande = $demandemodel->getDemandeById($id_demande);
@@ -116,6 +118,17 @@ switch ($action) {
         $demandes = $demandemodel->getDemandesEnAttente();
         
         require_once '../views/liste_demandes.php';
+        break;
+    
+    case 'lire':
+        if ($_SESSION['role'] !== 'secretaire') {
+            header('Location: ../views/login.php');
+            exit();
+        }
+
+        $id_demande = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+       $demande = $demandemodel->getDemandeById($id_demande);
+        require_once '../views/detail_demande.php';
         break;
         
     default:

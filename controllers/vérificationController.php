@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Gestion dynamique de l'ID selon le rôle
     $role = $user->role;
     $idKey = 'id_' . $role;
-    $_SESSION['id'] = $user->$idKey ?? null;
+    $_SESSION['user_id'] = $user->$idKey ?? null;
     $_SESSION['role'] = $role;
     
     // Récupération du nom et prénom avec l'opérateur de coalescence (??)
